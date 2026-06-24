@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On Point HVAC | Heating & Cooling Service</title>
+    <meta name="description" content="On Point HVAC provides reliable heating and cooling service backed by 25 years of experience.">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/#top}" aria-label="On Point HVAC home">
+        <span class="brand-mark">OP</span>
+        <span>On Point HVAC</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+        <a th:href="@{/#about}">About</a>
+        <a th:href="@{/#services}">Services</a>
+        <a th:href="@{/#promotions}">Promotions</a>
+        <a th:href="@{/#fees}">Specials</a>
+    </nav>
+    <a class="header-action" th:href="@{/#schedule}">Schedule</a>
+</header>
+
+<main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-image"
+             src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1800&q=82"
+             alt="HVAC technician working on residential equipment">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+            <p class="eyebrow">Heating • Cooling • Remodels • Warranty work</p>
+            <h1 id="hero-title">On Point HVAC</h1>
+            <p class="hero-subtitle">Reliable HVAC service backed by 25 years of experience.</p>
+            <div class="hero-actions">
+                <a class="primary-button" th:href="@{/#schedule}">Schedule a Call</a>
+                <a class="secondary-button" th:href="@{/#schedule}">Request Free Estimate</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="section-copy">
+            <p class="section-kicker">About</p>
+            <h2 id="about-title">Straight answers from a founder with 25 years in HVAC.</h2>
+        </div>
+        <div class="about-panel">
+            <p>The founder of On Point HVAC brings 25 years of hands-on heating and cooling experience to every customer conversation. The company is built around honest service, quality work, and helping homeowners make confident decisions about repairs, replacements, remodels, and maintenance.</p>
+            <div class="trust-row" aria-label="Company values">
+                <span>Honest service</span>
+                <span>Quality work</span>
+                <span>Homeowner-first guidance</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+        <div class="section-copy wide">
+            <p class="section-kicker">Services</p>
+            <h2 id="services-title">Heating and cooling support for the way homeowners actually need help.</h2>
+        </div>
+        <div class="card-grid">
+            <article class="service-card" th:each="service : ${services}">
+                <div class="card-icon" th:text="${#strings.substring(service.title(), 0, 1)}">H</div>
+                <h3 th:text="${service.title()}">HVAC Diagnostic &amp; Repair</h3>
+                <p th:text="${service.description()}">Pinpoint system issues and get clear repair options.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="promotions-section" id="promotions" aria-labelledby="promotions-title">
+        <div class="section-copy">
+            <p class="section-kicker">Promotions</p>
+            <h2 id="promotions-title">Flexible options before the work starts.</h2>
+        </div>
+        <div class="promo-list">
+            <div class="promo-item" th:each="promotion : ${promotions}">
+                <span aria-hidden="true">✓</span>
+                <p th:text="${promotion}">Free estimates</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="schedule-section" id="schedule" aria-labelledby="schedule-title">
+        <div class="schedule-copy">
+            <p class="section-kicker">Schedule call</p>
+            <h2 id="schedule-title">Tell On Point HVAC what service you need.</h2>
+            <p>Submit the form and the backend will store the request in memory and print it to the application log for now.</p>
+        </div>
+
+        <form class="schedule-form" th:action="@{/schedule}" th:object="${scheduleRequest}" method="post" novalidate>
+            <p class="form-alert" th:if="${formError}" th:text="${formError}">Please review the form and try again.</p>
+
+            <label>
+                <span>Full name</span>
+                <input type="text" th:field="*{fullName}" autocomplete="name">
+                <small th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Full name is required</small>
+            </label>
+
+            <label>
+                <span>Phone number</span>
+                <input type="tel" th:field="*{phoneNumber}" autocomplete="tel">
+                <small th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}">Phone number is required</small>
+            </label>
+
+            <label>
+                <span>Email</span>
+                <input type="email" th:field="*{email}" autocomplete="email">
+                <small th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Enter a valid email</small>
+            </label>
+
+            <label>
+                <span>Service needed</span>
+                <select th:field="*{serviceNeeded}">
+                    <option value="">Choose a service</option>
+                    <option th:each="option : ${serviceOptions}" th:value="${option}" th:text="${option}">Heating Services</option>
+                </select>
+                <small th:if="${#fields.hasErrors('serviceNeeded')}" th:errors="*{serviceNeeded}">Please select a service</small>
+            </label>
+
+            <label>
+                <span>Preferred date</span>
+                <input type="date" th:field="*{preferredDate}">
+                <small th:if="${#fields.hasErrors('preferredDate')}" th:errors="*{preferredDate}">Choose a valid date</small>
+            </label>
+
+            <label class="full-width">
+                <span>Message</span>
+                <textarea rows="5" th:field="*{message}" placeholder="Tell us what is going on with the system."></textarea>
+                <small th:if="${#fields.hasErrors('message')}" th:errors="*{message}">Message is too long</small>
+            </label>
+
+            <button class="form-button" type="submit">Submit Request</button>
+        </form>
+    </section>
+
+    <section class="section fees-section" id="fees" aria-labelledby="fees-title">
+        <div class="section-copy wide">
+            <p class="section-kicker">Fees / Seasonal Specials</p>
+            <h2 id="fees-title">Simple placeholders for common service calls.</h2>
+        </div>
+        <div class="pricing-grid">
+            <article class="price-card" th:each="special : ${specials}">
+                <h3 th:text="${special.title()}">Diagnostic visit</h3>
+                <p th:text="${special.description()}">Call for pricing</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <span>On Point HVAC</span>
+    <span>Reliable HVAC service backed by 25 years of experience.</span>
+    <a href="tel:+18015550100">801-555-0100</a>
+</footer>
+</body>
+</html>

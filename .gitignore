@@ -1,0 +1,10 @@
+target/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Local-only settings
+.env
+application-local.yml

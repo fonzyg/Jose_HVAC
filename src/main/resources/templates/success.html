@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Received | On Point HVAC</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="success-body">
+<main class="success-page">
+    <section class="success-card" aria-labelledby="success-title">
+        <div class="success-mark">✓</div>
+        <p class="section-kicker">Request received</p>
+        <h1 id="success-title">Thanks, <span th:text="${request.fullName()}">customer</span>.</h1>
+        <p>Your schedule call request has been saved. On Point HVAC will follow up using the phone number provided.</p>
+
+        <dl class="request-summary">
+            <div>
+                <dt>Request ID</dt>
+                <dd th:text="${request.id()}">1001</dd>
+            </div>
+            <div>
+                <dt>Service needed</dt>
+                <dd th:text="${request.serviceNeeded()}">Heating Services</dd>
+            </div>
+            <div>
+                <dt>Preferred date</dt>
+                <dd th:text="${request.preferredDate() != null ? request.preferredDate() : 'Flexible'}">Flexible</dd>
+            </div>
+        </dl>
+
+        <a class="primary-button dark" th:href="@{/}">Back to Home</a>
+    </section>
+</main>
+</body>
+</html>

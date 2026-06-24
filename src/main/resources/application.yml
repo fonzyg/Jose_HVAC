@@ -1,0 +1,8 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: on-point-hvac
+  thymeleaf:
+    cache: false
