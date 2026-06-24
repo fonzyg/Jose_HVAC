@@ -6,10 +6,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 
 @Service
 public class ScheduleService {
@@ -48,6 +52,27 @@ public class ScheduleService {
                 .toList();
     }
 
+    public List<CalendarDay> calendarDays() {
+        var groupedRequests = requests.stream()
+                .filter(request -> request.preferredDate() != null)
+                .sorted(Comparator.comparing(SavedScheduleRequest::preferredDate))
+                .collect(Collectors.groupingBy(
+                        SavedScheduleRequest::preferredDate,
+                        LinkedHashMap::new,
+                        Collectors.toList()
+                ));
+
+        return groupedRequests.entrySet().stream()
+                .map(entry -> new CalendarDay(entry.getKey(), entry.getValue()))
+                .toList();
+    }
+
+    public List<SavedScheduleRequest> unscheduledRequests() {
+        return requests.stream()
+                .filter(request -> request.preferredDate() == null)
+                .toList();
+    }
+
     private String trimToNull(String value) {
         if (value == null || value.isBlank()) {
             return null;
@@ -65,5 +90,8 @@ public class ScheduleService {
             java.time.LocalDate preferredDate,
             String message
     ) {
+    }
+
+    public record CalendarDay(LocalDate date, List<SavedScheduleRequest> requests) {
     }
 }

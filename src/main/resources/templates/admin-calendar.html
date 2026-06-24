@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Calendar | On Point HVAC</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="admin-body">
+<header class="admin-topbar">
+    <a class="brand" th:href="@{/}" aria-label="Back to On Point HVAC home">
+        <span class="brand-mark">OP</span>
+        <span>On Point HVAC</span>
+    </a>
+    <a class="header-action" th:href="@{/#schedule}">New Request</a>
+</header>
+
+<main class="admin-shell">
+    <section class="admin-hero" aria-labelledby="admin-title">
+        <div>
+            <p class="section-kicker">Admin calendar</p>
+            <h1 id="admin-title">Booking requests by preferred date.</h1>
+            <p>This internal view gives the owner a simple calendar-style queue before investing in a paid ServiceTitan integration.</p>
+        </div>
+        <a class="primary-button dark" th:href="@{/}">Back to Website</a>
+    </section>
+
+    <section class="metric-grid" aria-label="Booking metrics">
+        <article class="metric-card">
+            <span>Total visible requests</span>
+            <strong th:text="${totalRequests}">0</strong>
+        </article>
+        <article class="metric-card">
+            <span>Scheduled by date</span>
+            <strong th:text="${scheduledRequestCount}">0</strong>
+        </article>
+        <article class="metric-card">
+            <span>Flexible date</span>
+            <strong th:text="${unscheduledRequestCount}">0</strong>
+        </article>
+    </section>
+
+    <section class="calendar-layout" aria-label="Calendar booking list">
+        <div class="calendar-main">
+            <div class="empty-state" th:if="${#lists.isEmpty(calendarDays)}">
+                <h2>No dated requests yet.</h2>
+                <p>When a homeowner submits the schedule form with a preferred date, it will appear here.</p>
+            </div>
+
+            <article class="calendar-day" th:each="day : ${calendarDays}">
+                <div class="calendar-date">
+                    <span th:text="${day.date()}">2099-07-15</span>
+                    <strong th:text="${day.requests().size()} + ' request(s)'">1 request</strong>
+                </div>
+
+                <div class="booking-stack">
+                    <article class="booking-card" th:each="request : ${day.requests()}">
+                        <div class="booking-card-header">
+                            <h2 th:text="${request.fullName()}">Customer Name</h2>
+                            <span th:text="'#' + ${request.id()}">#1001</span>
+                        </div>
+                        <dl>
+                            <div>
+                                <dt>Phone</dt>
+                                <dd th:text="${request.phoneNumber()}">801-555-0100</dd>
+                            </div>
+                            <div>
+                                <dt>Email</dt>
+                                <dd th:text="${request.email() != null ? request.email() : 'Not provided'}">customer@example.com</dd>
+                            </div>
+                            <div>
+                                <dt>Service</dt>
+                                <dd th:text="${request.serviceNeeded()}">Cooling Services</dd>
+                            </div>
+                        </dl>
+                        <p th:if="${request.message()}" th:text="${request.message()}">Customer message</p>
+                    </article>
+                </div>
+            </article>
+        </div>
+
+        <aside class="calendar-side" aria-labelledby="flexible-title">
+            <h2 id="flexible-title">Flexible date requests</h2>
+            <p th:if="${#lists.isEmpty(unscheduledRequests)}">No flexible-date requests yet.</p>
+            <article class="mini-request" th:each="request : ${unscheduledRequests}">
+                <strong th:text="${request.fullName()}">Customer Name</strong>
+                <span th:text="${request.serviceNeeded()}">Heating Services</span>
+                <a th:href="'tel:' + ${request.phoneNumber()}" th:text="${request.phoneNumber()}">801-555-0100</a>
+            </article>
+        </aside>
+    </section>
+</main>
+</body>
+</html>

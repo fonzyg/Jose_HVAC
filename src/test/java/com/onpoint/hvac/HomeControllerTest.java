@@ -40,4 +40,22 @@ class HomeControllerTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("/schedule/success/*"));
     }
+
+    @Test
+    void rendersAdminCalendar() throws Exception {
+        mockMvc.perform(post("/schedule")
+                        .param("fullName", "Sam Taylor")
+                        .param("phoneNumber", "801-555-0177")
+                        .param("email", "sam@example.com")
+                        .param("serviceNeeded", "HVAC Diagnostic & Repair")
+                        .param("preferredDate", "2099-08-20")
+                        .param("message", "System makes a loud noise when cooling starts."))
+                .andExpect(status().is3xxRedirection());
+
+        mockMvc.perform(get("/admin/calendar"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Admin calendar")))
+                .andExpect(content().string(containsString("Sam Taylor")))
+                .andExpect(content().string(containsString("HVAC Diagnostic &amp; Repair")));
+    }
 }

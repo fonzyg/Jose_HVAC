@@ -18,6 +18,7 @@
         <a th:href="@{/#services}">Services</a>
         <a th:href="@{/#promotions}">Promotions</a>
         <a th:href="@{/#fees}">Specials</a>
+        <a th:href="@{/admin/calendar}">Admin</a>
     </nav>
     <a class="header-action" th:href="@{/#schedule}">Schedule</a>
 </header>
@@ -85,7 +86,7 @@
         <div class="schedule-copy">
             <p class="section-kicker">Schedule call</p>
             <h2 id="schedule-title">Tell On Point HVAC what service you need.</h2>
-            <p>Submit the form and the backend will store the request in memory and print it to the application log for now.</p>
+            <p>Submit the form and the backend will store the request in memory, print it to the application log, and show it on the admin calendar.</p>
         </div>
 
         <form class="schedule-form" th:action="@{/schedule}" th:object="${scheduleRequest}" method="post" novalidate>
@@ -132,6 +133,23 @@
 
             <button class="form-button" type="submit">Submit Request</button>
         </form>
+    </section>
+
+    <section class="platform-section" aria-labelledby="platform-title">
+        <div class="section-copy">
+            <p class="section-kicker">Booking platform</p>
+            <h2 id="platform-title">Calendar booking now. ServiceTitan integration when the business is ready.</h2>
+        </div>
+        <div class="platform-list">
+            <div class="platform-item" th:each="note : ${platformNotes}">
+                <span aria-hidden="true">→</span>
+                <p th:text="${note}">Admin calendar booking is built into this website.</p>
+            </div>
+            <a class="admin-link-card" th:href="@{/admin/calendar}">
+                <strong>Open Admin Calendar</strong>
+                <span>Review submitted service requests by preferred date.</span>
+            </a>
+        </div>
     </section>
 
     <section class="section fees-section" id="fees" aria-labelledby="fees-title">

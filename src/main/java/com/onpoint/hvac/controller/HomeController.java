@@ -57,6 +57,23 @@ public class HomeController {
         return "success";
     }
 
+    @GetMapping("/admin/calendar")
+    public String adminCalendar(Model model) {
+        var calendarDays = scheduleService.calendarDays();
+        var unscheduledRequests = scheduleService.unscheduledRequests();
+        var recentRequests = scheduleService.recentRequests();
+
+        model.addAttribute("calendarDays", calendarDays);
+        model.addAttribute("unscheduledRequests", unscheduledRequests);
+        model.addAttribute("recentRequests", recentRequests);
+        model.addAttribute("totalRequests", recentRequests.size());
+        model.addAttribute("scheduledRequestCount", calendarDays.stream()
+                .mapToInt(day -> day.requests().size())
+                .sum());
+        model.addAttribute("unscheduledRequestCount", unscheduledRequests.size());
+        return "admin-calendar";
+    }
+
     private void addPageData(Model model) {
         model.addAttribute("serviceOptions", serviceOptions());
         model.addAttribute("services", List.of(
@@ -73,6 +90,11 @@ public class HomeController {
                 "Financing available",
                 "Cash-pay discounts",
                 "We work with home warranties"
+        ));
+        model.addAttribute("platformNotes", List.of(
+                "Admin calendar booking is built into this website for owner review.",
+                "ServiceTitan can be added later as a paid CRM/dispatch integration.",
+                "API credentials should stay on the backend, never in the browser."
         ));
         model.addAttribute("specials", List.of(
                 new SiteCard("Diagnostic visit", "Call for pricing"),

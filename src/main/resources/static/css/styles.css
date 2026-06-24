@@ -186,6 +186,7 @@ a {
 
 .about-section,
 .promotions-section,
+.platform-section,
 .schedule-section,
 .section {
     padding: clamp(4rem, 7vw, 7rem) 5vw;
@@ -193,6 +194,7 @@ a {
 
 .about-section,
 .promotions-section,
+.platform-section,
 .schedule-section {
     display: grid;
     grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr);
@@ -335,6 +337,55 @@ a {
     font-weight: 800;
 }
 
+.platform-section {
+    background: var(--soft);
+}
+
+.platform-list {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.platform-item,
+.admin-link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 64px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.platform-item span {
+    color: var(--orange);
+    font-weight: 900;
+}
+
+.platform-item p {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.admin-link-card {
+    display: grid;
+    color: #fff;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.admin-link-card strong,
+.admin-link-card span {
+    display: block;
+}
+
+.admin-link-card span {
+    color: rgba(255, 255, 255, 0.78);
+}
+
 .schedule-section {
     background: #fff;
 }
@@ -434,6 +485,202 @@ a {
     font-weight: 900;
 }
 
+.admin-body {
+    min-height: 100vh;
+    background: var(--soft);
+}
+
+.admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 72px;
+    padding: 0 5vw;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-shell {
+    padding: clamp(2rem, 5vw, 4.5rem) 5vw;
+}
+
+.admin-hero {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-hero h1 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.02;
+}
+
+.admin-hero p {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric-card,
+.empty-state,
+.calendar-day,
+.calendar-side,
+.booking-card,
+.mini-request {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.metric-card {
+    padding: 1rem;
+}
+
+.metric-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.metric-card strong {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 2rem;
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(280px, 360px);
+    gap: 1rem;
+    align-items: start;
+}
+
+.calendar-main,
+.booking-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.empty-state {
+    padding: 2rem;
+}
+
+.empty-state h2,
+.calendar-side h2 {
+    margin: 0 0 0.5rem;
+}
+
+.empty-state p,
+.calendar-side p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.calendar-day {
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) 1fr;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.calendar-date {
+    display: grid;
+    align-content: start;
+    gap: 0.45rem;
+}
+
+.calendar-date span {
+    color: var(--blue-dark);
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+.calendar-date strong {
+    color: var(--muted);
+}
+
+.booking-card {
+    padding: 1rem;
+}
+
+.booking-card-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: start;
+}
+
+.booking-card h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.booking-card-header span {
+    color: var(--blue-dark);
+    font-weight: 900;
+}
+
+.booking-card dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
+}
+
+.booking-card dt {
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.booking-card dd {
+    margin: 0.25rem 0 0;
+    overflow-wrap: anywhere;
+    font-weight: 800;
+}
+
+.booking-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.calendar-side {
+    padding: 1rem;
+}
+
+.mini-request {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.9rem;
+    margin-top: 0.75rem;
+}
+
+.mini-request span {
+    color: var(--muted);
+}
+
+.mini-request a {
+    color: var(--blue-dark);
+    font-weight: 900;
+}
+
 .success-body {
     min-height: 100vh;
     background: var(--soft);
@@ -512,13 +759,28 @@ a {
 
     .about-section,
     .promotions-section,
+    .platform-section,
     .schedule-section {
         grid-template-columns: 1fr;
     }
 
+    .admin-hero,
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-hero {
+        display: grid;
+    }
+
     .card-grid,
-    .pricing-grid {
+    .pricing-grid,
+    .metric-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -557,6 +819,7 @@ a {
 
     .about-section,
     .promotions-section,
+    .platform-section,
     .schedule-section,
     .section {
         padding-left: 1rem;
@@ -565,8 +828,16 @@ a {
 
     .card-grid,
     .pricing-grid,
+    .metric-grid,
     .schedule-form,
-    .request-summary {
+    .request-summary,
+    .booking-card dl {
         grid-template-columns: 1fr;
+    }
+
+    .admin-topbar,
+    .admin-shell {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 }
