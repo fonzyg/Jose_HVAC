@@ -10,6 +10,7 @@ A professional Spring Boot Java web application for an HVAC company called **On 
 - `ScheduleRequest` model with validation
 - Controller/service structure
 - Form submission stored in memory and logged to the console
+- Text notification service for new job requests and descriptions
 - Success page after scheduling request submission
 - Admin calendar at `/admin/calendar` for reviewing booking requests by preferred date
 - ServiceTitan integration positioned as an optional paid CRM/dispatch upgrade
@@ -54,8 +55,21 @@ src/main/java/com/onpoint/hvac
 ├── OnPointHvacApplication.java
 ├── controller/HomeController.java
 ├── model/ScheduleRequest.java
+├── notification/TextNotificationService.java
 └── service/ScheduleService.java
 ```
+
+## Text Notifications
+
+Every schedule form submission creates a text notification message for the admin phone number configured in `application.yml`.
+
+For development, `ConsoleSmsGateway` logs the SMS content instead of sending a real text:
+
+```text
+New On Point HVAC job #1001: Cooling Services for Alex Morgan. Phone: 801-555-0100. Preferred date: 2099-07-15. Description: AC is not keeping up in the afternoon.
+```
+
+To send real text messages, replace `ConsoleSmsGateway` with a provider-backed implementation such as Twilio, MessageBird, or another SMS API. Keep API keys in environment variables or local config files that are not committed to Git.
 
 ## ServiceTitan Integration Note
 

@@ -1,11 +1,13 @@
 package com.onpoint.hvac;
 
+import com.onpoint.hvac.notification.TextNotificationService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -19,6 +21,9 @@ class HomeControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private TextNotificationService textNotificationService;
 
     @Test
     void rendersHomePage() throws Exception {
@@ -39,6 +44,13 @@ class HomeControllerTest {
                         .param("message", "AC is not keeping up in the afternoon."))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("/schedule/success/*"));
+
+        assertThat(textNotificationService.recentNotifications())
+                .anySatisfy(notification -> {
+                    assertThat(notification.message()).contains("Cooling Services");
+                    assertThat(notification.message()).contains("AC is not keeping up in the afternoon.");
+                    assertThat(notification.providerStatus()).isEqualTo("LOGGED_ONLY");
+                });
     }
 
     @Test
@@ -56,6 +68,7 @@ class HomeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Admin calendar")))
                 .andExpect(content().string(containsString("Sam Taylor")))
-                .andExpect(content().string(containsString("HVAC Diagnostic &amp; Repair")));
+                .andExpect(content().string(containsString("HVAC Diagnostic &amp; Repair")))
+                .andExpect(content().string(containsString("Text notification log")));
     }
 }

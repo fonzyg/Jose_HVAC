@@ -87,6 +87,16 @@
                 <span th:text="${request.serviceNeeded()}">Heating Services</span>
                 <a th:href="'tel:' + ${request.phoneNumber()}" th:text="${request.phoneNumber()}">801-555-0100</a>
             </article>
+
+            <div class="notification-log">
+                <h2>Text notification log</h2>
+                <p th:if="${#lists.isEmpty(recentTextNotifications)}">No text notifications have been created yet.</p>
+                <article class="mini-request" th:each="notification : ${recentTextNotifications}">
+                    <strong th:text="${notification.providerStatus()}">LOGGED_ONLY</strong>
+                    <span th:text="${notification.recipientPhoneNumber()}">801-555-0100</span>
+                    <p th:text="${notification.message()}">New job request text message</p>
+                </article>
+            </div>
         </aside>
     </section>
 </main>

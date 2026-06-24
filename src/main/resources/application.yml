@@ -6,3 +6,7 @@ spring:
     name: on-point-hvac
   thymeleaf:
     cache: false
+
+notifications:
+  sms:
+    admin-phone-number: 801-555-0100

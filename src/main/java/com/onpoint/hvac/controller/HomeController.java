@@ -1,6 +1,7 @@
 package com.onpoint.hvac.controller;
 
 import com.onpoint.hvac.model.ScheduleRequest;
+import com.onpoint.hvac.notification.TextNotificationService;
 import com.onpoint.hvac.service.ScheduleService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -19,9 +20,11 @@ import java.util.List;
 public class HomeController {
 
     private final ScheduleService scheduleService;
+    private final TextNotificationService textNotificationService;
 
-    public HomeController(ScheduleService scheduleService) {
+    public HomeController(ScheduleService scheduleService, TextNotificationService textNotificationService) {
         this.scheduleService = scheduleService;
+        this.textNotificationService = textNotificationService;
     }
 
     @GetMapping("/")
@@ -66,6 +69,7 @@ public class HomeController {
         model.addAttribute("calendarDays", calendarDays);
         model.addAttribute("unscheduledRequests", unscheduledRequests);
         model.addAttribute("recentRequests", recentRequests);
+        model.addAttribute("recentTextNotifications", textNotificationService.recentNotifications());
         model.addAttribute("totalRequests", recentRequests.size());
         model.addAttribute("scheduledRequestCount", calendarDays.stream()
                 .mapToInt(day -> day.requests().size())
@@ -93,6 +97,7 @@ public class HomeController {
         ));
         model.addAttribute("platformNotes", List.of(
                 "Admin calendar booking is built into this website for owner review.",
+                "New job requests trigger a text notification with the service and description.",
                 "ServiceTitan can be added later as a paid CRM/dispatch integration.",
                 "API credentials should stay on the backend, never in the browser."
         ));

@@ -1,6 +1,7 @@
 package com.onpoint.hvac.service;
 
 import com.onpoint.hvac.model.ScheduleRequest;
+import com.onpoint.hvac.notification.TextNotificationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,11 @@ public class ScheduleService {
 
     private final AtomicLong idSequence = new AtomicLong(1000);
     private final CopyOnWriteArrayList<SavedScheduleRequest> requests = new CopyOnWriteArrayList<>();
+    private final TextNotificationService textNotificationService;
+
+    public ScheduleService(TextNotificationService textNotificationService) {
+        this.textNotificationService = textNotificationService;
+    }
 
     public SavedScheduleRequest save(ScheduleRequest request) {
         var saved = new SavedScheduleRequest(
@@ -37,6 +43,7 @@ public class ScheduleService {
 
         requests.add(0, saved);
         log.info("New On Point HVAC schedule request received: {}", saved);
+        textNotificationService.sendNewJobNotification(saved);
         return saved;
     }
 
