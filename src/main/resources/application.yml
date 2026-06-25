@@ -9,4 +9,4 @@ spring:
 
 notifications:
   sms:
-    admin-phone-number: 801-555-0100
+    admin-phone-number: ${ADMIN_PHONE_NUMBER:801-555-0100}
